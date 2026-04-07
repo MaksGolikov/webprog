@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <title>App</title>
+</head>
+<body>
+
+<div th:fragment="header">
+    <h1>Student App</h1>
+    <div sec:authorize="isAuthenticated()">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" style="background-color: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer;">
+                Вийти (Logout)
+            </button>
+        </form>
+    </div>
+</div>
+
+<div th:fragment="menu">
+    <a href="/api/v2/students">Список</a> |
+    <div sec:authorize="hasRole('ADMIN')">
+        <a href="/api/v2/students/add">Додати студента</a>
+    </div>
+    <form action="/api/v2/students/search" method="get">
+        <input type="text" name="name" placeholder="Пошук по імені">
+        <button type="submit">Знайти</button>
+    </form>
+</div>
+
+<div th:fragment="footer">
+    <hr>
+    <p>© 2026</p>
+</div>
+
+</body>
+</html>
